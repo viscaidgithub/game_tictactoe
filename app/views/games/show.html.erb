@@ -1,0 +1,32 @@
+<h1>Game ##<%= @game.id %></h1>
+<p>Status: <%= @game.status %> <% if @game.winner.present? %> — Winner: <%= @game.winner %> <% end %></p>
+<p>Next: <%= @game.current_player %></p>
+
+<table style="border-collapse: collapse;">
+  <% @game.board.each_slice(3).with_index do |row, rindex| %>
+    <tr>
+      <% row.each_with_index do |cell, cindex| %>
+        <% idx = rindex*3 + cindex %>
+        <td style="border:1px solid #333; width:80px; height:80px; text-align:center; vertical-align:middle; font-size:28px;">
+          <% if cell.present? || @game.status != "playing" %>
+            <%= cell.presence || "-" %>
+          <% else %>
+            <%= button_to @game.current_player, move_game_path(@game, index: idx), method: :post %>
+          <% end %>
+        </td>
+      <% end %>
+    </tr>
+  <% end %>
+</table>
+
+<p>
+  <%= button_to "Reset Game", reset_game_path(@game), method: :post %>
+  <%= link_to "Back to index", root_path %>
+</p>
+
+<% if flash[:notice] %>
+  <p style="color:green;"><%= flash[:notice] %></p>
+<% end %>
+<% if flash[:alert] %>
+  <p style="color:red;"><%= flash[:alert] %></p>
+<% end %>

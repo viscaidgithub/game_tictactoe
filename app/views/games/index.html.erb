@@ -1,0 +1,31 @@
+<h1>Tic-Tac-Toe Game</h1>
+
+<p>
+  <%= button_to "Start New Game", games_path, method: :post %>
+</p>
+
+<h3>Score</h3>
+<table border="1" cellpadding="6">
+  <tr>
+    <th>O</th>
+    <th>X</th>
+  </tr>
+  
+  <tr>
+    <td><%= @games.where(winner: "O").count %></td>
+    <td><%= @games.where(winner: "X").count %></td>
+  </tr>
+  <tr><td colspan="4">Total games : <%= @games.count %></td></tr>
+</table>
+
+<ul>
+  <% @games.each do |g| %>
+    <li>
+      <%= link_to "Game ##{g.id} (#{g.status}#{g.winner ? " - winner: #{g.winner}" : ""})", game_path(g) %>
+    </li>
+  <% end %>
+</ul>
+<form action="/clear" method="post" style="display:inline">
+  <%= csrf_meta_tags %>
+  <button type="submit">Clear History</button>
+</form>
